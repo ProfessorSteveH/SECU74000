@@ -2,6 +2,22 @@
 
 These are the files for SECU-74000.
 
+Update 2026-12-02
+- new versions of all software and tools
+- Owncloud as fileshare mechanism has been deprecated, instead use nfs (setup in the following lines:)
+```
+$ sudo apt update
+$ sudo apt install nfs-kernel-server
+$ cd
+$ mkdir $HOME/share
+$ sudo chown nobody:nogroup $HOME/share
+$ sudo chmod 777  $HOME/share
+$ echo "$HOME/share 127.0.0.1(rw,sync,no_subtree_check)" | sudo tee -a /etc/exports
+$ sudo exportfs -a
+$ sudo systemctl enable --now nfs-kernel-server
+$ sudo systemctl restart nfs-kernel-server
+```
+
 Update 2026-05-05
 - new versions of all software and tools
 

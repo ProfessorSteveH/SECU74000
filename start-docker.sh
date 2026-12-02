@@ -1,11 +1,12 @@
 #!/bin/bash
 #
 
-if [ -d "$HOME/secu74000" ] 
+if [ -d "$HOME/share" ] 
 then
-    echo "Directory $HOME/secu74000 exists. continuing." 
+    echo "Directory $HOME/share exists. continuing." 
 else
-    mkdir $HOME/secu74000 
+  echo "Error: nfs mountpoint $HOME/share does not exist"
+  exit 1
 fi
 
 ip route get 8.8.8.8 > /dev/null 2>&1
@@ -18,4 +19,4 @@ else
 	export EXT_IP=$(ip route | grep eth0 | awk -F"src " 'NR==1{split($2,a," ");print a[1]}')
 fi
 
-docker compose -f secu74000-compose.yml up -d
+docker compose  up -d

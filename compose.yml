@@ -1,0 +1,31 @@
+services:
+  hfs:
+    image: rejetto/hfs:v3.3.3
+    ports:
+      - "80:80"
+    volumes:
+      - ./hfs-data:/data #local, make this directory
+      - nfs-share:/shares
+    environment:
+      HFS_INITIAL_ADMIN_PASSWORD: "p@ssw0rd"
+
+  jupyter:
+      image: registry.securityresearch.ca/jupyter:w2027
+      container_name: jupyter
+      ports:
+        - "8888:8888"
+      volumes:
+          - nfs-share:/home/jupyter/shared
+      environment:
+          JUPYTERHUB_SERVICE_PREFIX: '/'
+          TCPPORT: 8888
+          PASSWD: 'sha1:94676d018655:562b2dbb223945838de8864866315db65bde53d9'
+
+
+volumes:
+  nfs-share:
+    driver: local
+    driver_opts:
+      type: "nfs"
+      o: "addr=127.0.0.1,rw,nfsvers=3,nolock,soft"
+      device: ":/home/steve/share"
