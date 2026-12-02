@@ -10,7 +10,7 @@ services:
       HFS_INITIAL_ADMIN_PASSWORD: "p@ssw0rd" # username is 'admin'
 
   jupyter:
-      image: stevehendrikse/jupyter:w2027
+      image: stevehendrikse/malwarelabjupyter:10.0 
       container_name: jupyter
       ports:
         - "8888:8888"
