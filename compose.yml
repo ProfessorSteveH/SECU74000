@@ -7,7 +7,7 @@ services:
       - ./hfs-data:/data #local, make this directory
       - nfs-share:/shares
     environment:
-      HFS_INITIAL_ADMIN_PASSWORD: "p@ssw0rd"
+      HFS_INITIAL_ADMIN_PASSWORD: "p@ssw0rd" # username is 'admin'
 
   jupyter:
       image: registry.securityresearch.ca/jupyter:w2027
