@@ -21,6 +21,14 @@ services:
           TCPPORT: 8888
           PASSWD: 'sha1:94676d018655:562b2dbb223945838de8864866315db65bde53d9'
 
+#uncomment if you want code-server running as well...
+# codeserver:
+#     image: stevehendrikse/malwarelabcodeserver:10.0
+#     container_name: codeserver
+#     ports:
+#       - "8889:8001"
+#     volumes:
+#        - nfs-share:/shared
 
 volumes:
   nfs-share:
